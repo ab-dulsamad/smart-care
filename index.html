@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCare AI - Healthcare Intelligence Suite</title>
+  <meta name="description"
+    content="AI Healthcare Assistant featuring Adaptive Disease Prediction, Medical Report Summary, Medicine Reminders, and Health Analytics.">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Custom Design System Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Chart.js for Vitals Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <!-- Sticky Header Navigation -->
+  <header class="app-header">
+    <div class="header-content">
+      <a href="#" class="brand-logo">
+        <div class="brand-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+        <div>
+          <span>SmartCare <span class="gradient-text"></span></span>
+          <span style="font-size: 0.7rem; font-weight: 500; display: block; color: var(--text-muted);">Clinical
+            Intelligence Suite</span>
+        </div>
+      </a>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs" id="main-nav-tabs">
+        <button class="nav-btn active" data-tab="dashboard">
+          <i class="fa-solid fa-house"></i> Dashboard
+        </button>
+        <button class="nav-btn" data-tab="predictor">
+          <i class="fa-solid fa-stethoscope"></i> Predictor
+        </button>
+        <button class="nav-btn" data-tab="analyzer">
+          <i class="fa-solid fa-file-waveform"></i> Reports
+        </button>
+        <button class="nav-btn" data-tab="medicines">
+          <i class="fa-solid fa-pills"></i> Medicines
+        </button>
+        <button class="nav-btn" data-tab="about">
+          <i class="fa-solid fa-circle-info"></i> About
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <!-- User Profile Badge -->
+        <div id="btn-open-profile" class="user-profile-badge" title="User Profile">
+          <i class="fa-solid fa-circle-user" style="color:var(--accent-cyan); font-size:1.1rem;"></i>
+          <span id="user-badge-name" style="font-weight:600;">Alex Johnson</span>
+        </div>
+
+        <button id="theme-toggle-btn" class="theme-toggle-btn" title="Toggle Dark/Light Mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="app-container">
+
+    <!-- Global Medical Disclaimer Banner -->
+    <div
+      style="background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); padding: 0.75rem 1.25rem; border-radius: var(--radius-md); font-size: 0.85rem; display: flex; align-items: center; gap: 0.75rem;">
+      <i class="fa-solid fa-triangle-exclamation" style="color: var(--accent-rose); font-size: 1.2rem;"></i>
+      <div>
+        <strong>Medical Disclaimer:</strong> SmartCare AI predictions and report summaries are for educational reference
+        only. They are not a replacement for professional clinical evaluation, diagnosis, or prescription. If you
+        experience severe symptoms, seek emergency care.
+      </div>
+    </div>
+
+    <div style="height: 1.25rem;"></div>
+
+    <!-- ==========================================================================
+         TAB 1: PHASE 2 DASHBOARD
+         ========================================================================== -->
+    <section id="tab-dashboard" class="tab-content active">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+        <div>
+          <h2 id="dash-user-welcome" style="font-size: 1.7rem;">Welcome back, Alex Johnson</h2>
+          <p style="color:var(--text-muted); font-size:0.95rem;">Here is your personal health overview & active
+            reminders.</p>
+        </div>
+        <button class="btn-primary btn-quick-action" id="btn-quick-predict"
+          style="width:auto; padding:0.6rem 1.2rem; font-size:0.88rem;">
+          <i class="fa-solid fa-stethoscope"></i> Start Disease Screening
+        </button>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 1.5rem;">
+        <div id="btn-card-health-score" class="glass-card clickable-card" style="text-align: center; cursor: pointer;">
+          <i class="fa-solid fa-shield-heart"
+            style="font-size:2rem; color:var(--accent-emerald); margin-bottom:0.5rem;"></i>
+          <h4 style="font-size:0.85rem; color:var(--text-muted);">Overall Health Score</h4>
+          <h2 id="dash-health-score" style="font-size:1.8rem; color:var(--accent-emerald);">84 / 100</h2>
+          <span class="badge badge-success">Good Vital Balance</span>
+        </div>
+
+        <div id="btn-card-reports" class="glass-card clickable-card" style="text-align: center; cursor: pointer;">
+          <i class="fa-solid fa-file-medical"
+            style="font-size:2rem; color:var(--accent-cyan); margin-bottom:0.5rem;"></i>
+          <h4 style="font-size:0.85rem; color:var(--text-muted);">Saved Reports</h4>
+          <h2 id="dash-reports-count" style="font-size:1.8rem;">4 Uploaded</h2>
+          <span class="badge badge-info">1 Actionable Flag</span>
+        </div>
+
+        <div id="btn-card-reminders" class="glass-card clickable-card" style="text-align: center; cursor: pointer;">
+          <i class="fa-solid fa-bell" style="font-size:2rem; color:var(--accent-amber); margin-bottom:0.5rem;"></i>
+          <h4 style="font-size:0.85rem; color:var(--text-muted);">Reminders Due</h4>
+          <h2 id="dash-reminders-count" style="font-size:1.8rem;">3 Today</h2>
+          <span class="badge badge-warning">1 Pending</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="glass-card">
+          <h3 style="font-size:1.1rem; margin-bottom:1rem;"><i class="fa-solid fa-clock-rotate-left"
+              style="color:var(--accent-cyan);"></i> Recent Predictions Log</h3>
+          <div id="dash-predictions-list"></div>
+        </div>
+
+        <div class="glass-card">
+          <h3 style="font-size:1.1rem; margin-bottom:1rem;"><i class="fa-solid fa-capsules"
+              style="color:var(--accent-amber);"></i> Today's Medicine Reminders</h3>
+          <div id="dash-reminders-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         TAB 2: PHASE 3 ADAPTIVE DISEASE PREDICTOR (3-STEP WIZARD)
+         ========================================================================== -->
+    <section id="tab-predictor" class="tab-content">
+      <div class="section-header">
+        <h2>Adaptive Multi-Step Disease Risk Predictor</h2>
+        <p>Complete the baseline intake and symptom follow-up tree for an intelligent clinical screening assessment.</p>
+      </div>
+
+      <!-- Stepper Wizard Header -->
+      <div class="wizard-step-bar">
+        <div class="wizard-step active" data-step="1">
+          <div class="step-num">1</div>
+          <span>Baseline Intake & Symptoms</span>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:0.8rem;"></i>
+        <div class="wizard-step" data-step="2">
+          <div class="step-num">2</div>
+          <span>Dynamic Follow-Up Questions</span>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:0.8rem;"></i>
+        <div class="wizard-step" data-step="3">
+          <div class="step-num">3</div>
+          <span>Diagnostic Risk Report</span>
+        </div>
+      </div>
+
+      <!-- Step 1 View: Baseline Intake -->
+      <div id="wizard-step-1" class="wizard-view active">
+        <div class="glass-card">
+          <h3 style="font-size:1.15rem; margin-bottom:1rem;"><i class="fa-solid fa-clipboard-user"
+              style="color:var(--accent-cyan);"></i> Step 1: Patient Profile & Primary Symptoms</h3>
+
+          <div id="category-pills-container" class="category-pills"></div>
+
+          <div class="symptom-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="symptom-search-input"
+              placeholder="Search primary symptoms (e.g. chest pain, headache, cough)...">
+          </div>
+
+          <div id="symptom-grid" class="symptom-grid"></div>
+
+          <div style="margin-bottom:1.25rem;">
+            <h4 style="font-size:0.85rem; color:var(--text-muted);"><i class="fa-solid fa-tags"></i> Selected Primary
+              Symptoms:</h4>
+            <div id="selected-tags-wrapper" style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.4rem;"></div>
+          </div>
+
+          <!-- Baseline Questions Grid -->
+          <h4 style="font-size:0.95rem; margin-bottom:0.75rem;"><i class="fa-solid fa-notes-medical"
+              style="color:var(--primary-light);"></i> Baseline Medical Inputs</h4>
+          <div class="grid-3"
+            style="margin-bottom:1.25rem; background:rgba(0,0,0,0.15); padding:1rem; border-radius:var(--radius-md); border:1px solid var(--border-glass);">
+            <div class="form-group">
+              <label>Symptom Severity (1-10)</label>
+              <input type="range" id="step1-severity" min="1" max="10" value="5"
+                oninput="document.getElementById('sev-val').innerText = this.value">
+              <span style="font-size:0.8rem; color:var(--text-muted);">Current: <strong id="sev-val">5</strong> /
+                10</span>
+            </div>
+
+            <div class="form-group">
+              <label>Symptom Duration</label>
+              <select id="step1-duration">
+                <option value="Under 24 hours">Under 24 hours</option>
+                <option value="1-3 days" selected>1 - 3 days</option>
+                <option value="Over 1 week">Over 1 week</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Fever Present?</label>
+              <select id="step1-fever">
+                <option value="No" selected>No</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Active Smoker?</label>
+              <select id="step1-smoking">
+                <option value="No" selected>No</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Known Hypertension?</label>
+              <select id="step1-hypertension">
+                <option value="No" selected>No</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Known Diabetes?</label>
+              <select id="step1-diabetes">
+                <option value="No" selected>No</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="btn-to-step2" class="btn-primary">
+            <span>Continue to Dynamic Follow-Up Questions</span> <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2 View: Dynamic Question Tree -->
+      <div id="wizard-step-2" class="wizard-view">
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h3 style="font-size:1.15rem;"><i class="fa-solid fa-comments-question"
+                style="color:var(--accent-cyan);"></i> Step 2: Targeted Symptom Clarification</h3>
+            <button id="btn-back-to-step1" class="btn-preset" style="font-size:0.8rem; padding:0.35rem 0.75rem;">
+              <i class="fa-solid fa-arrow-left"></i> Back to Step 1
+            </button>
+          </div>
+
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1.25rem;">Answer these specific follow-up
+            questions to refine the AI's diagnostic precision.</p>
+
+          <div id="followup-questions-container"></div>
+
+          <button id="btn-run-prediction-step3" class="btn-primary" style="margin-top:1.25rem;">
+            <i class="fa-solid fa-brain"></i> Calculate Predictions & Diagnostic Report
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3 View: Results Output -->
+      <div id="wizard-step-3" class="wizard-view">
+        <div id="step3-prediction-output"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         TAB 3: PHASE 6 MEDICAL REPORT ANALYZER
+         ========================================================================== -->
+    <section id="tab-analyzer" class="tab-content">
+      <div class="section-header">
+        <h2>AI Medical Report Summarizer & OCR</h2>
+        <p>Upload clinical lab text or PDF reports for automatic biomarker extraction, abnormal flag highlights, and
+          plain-English executive summaries.</p>
+      </div>
+
+      <div class="glass-card" style="margin-bottom:1.5rem;">
+        <h4 style="font-size:0.95rem; margin-bottom:0.75rem;"><i class="fa-solid fa-bolt"
+            style="color:var(--accent-amber);"></i> Clinical Preset Samples (Click to Load):</h4>
+        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:1rem;">
+          <div id="preset-buttons-container" style="display:flex; flex-wrap:wrap; gap:0.5rem;"></div>
+          <a href="Sample Medical Report.pdf" target="_blank" class="btn-preset" style="text-decoration:none;">
+            <i class="fa-solid fa-file-pdf" style="color:var(--accent-rose);"></i> Open Sample Report (PDF)
+          </a>
+        </div>
+
+        <div id="report-dropzone" class="dropzone"
+          style="border: 2px dashed var(--border-glass-glow); border-radius: var(--radius-lg); padding: 1.75rem; text-align: center; background: rgba(0,0,0,0.15); cursor: pointer; margin-bottom: 1rem;">
+          <i class="fa-solid fa-cloud-arrow-up"
+            style="font-size: 2.2rem; color: var(--accent-cyan); margin-bottom: 0.5rem;"></i>
+          <h4>Drag & Drop Medical Report (PDF, PNG, JPG, DOCX, TXT)</h4>
+          <input type="file" id="report-file-input" style="display: none;">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label>Or Paste Raw Lab Text Below:</label>
+          <textarea id="custom-report-textarea" rows="4"
+            style="width:100%; background:var(--bg-dark); border:1px solid var(--border-glass); color:var(--text-main); padding:0.75rem; border-radius:var(--radius-sm); font-size:0.88rem; outline:none;"
+            placeholder="Paste lab results (e.g. Hemoglobin 9.2 g/dL, Glucose 114 mg/dL)..."></textarea>
+        </div>
+
+        <button id="btn-analyze-custom" class="btn-primary" style="width:auto; padding:0.6rem 1.5rem;">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Analyze Medical Report
+        </button>
+      </div>
+
+      <div id="report-analysis-output"></div>
+    </section>
+
+    <!-- ==========================================================================
+         TAB 5: PHASE 7 & 8 MEDICINE GUIDE & REMINDERS
+         ========================================================================== -->
+    <section id="tab-medicines" class="tab-content">
+      <div class="section-header">
+        <h2>Medicine Information & Daily Reminders</h2>
+        <p>Lookup dosage, warnings, and drug interactions, and schedule automated medicine reminders.</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Medicine Search Lookup -->
+        <div>
+          <div class="symptom-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="medicine-search-input"
+              placeholder="Search medicines by name or category (e.g. Metformin, Lisinopril)...">
+          </div>
+          <div id="medicine-guide-container"></div>
+        </div>
+
+        <!-- Reminders Manager -->
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h3 style="font-size:1.1rem;"><i class="fa-solid fa-bell" style="color:var(--accent-amber);"></i> Active
+              Dosage Reminders</h3>
+            <button id="btn-open-add-reminder" class="btn-primary"
+              style="width:auto; font-size:0.8rem; padding:0.4rem 0.8rem;">
+              <i class="fa-solid fa-plus"></i> Add Reminder
+            </button>
+          </div>
+          <div id="medicine-reminders-container"></div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ==========================================================================
+         TAB 5: ABOUT SMARTCARE AI PLATFORM
+         ========================================================================== -->
+    <section id="tab-about" class="tab-content">
+      <div class="section-header">
+        <h2>About SmartCare AI Platform</h2>
+        <p>Empowering individuals with proactive healthcare intelligence, automated diagnostic triage, and privacy-first
+          clinical tools.</p>
+      </div>
+
+      <!-- Platform Hero Overview Card -->
+      <div class="glass-card"
+        style="margin-bottom:1.5rem; background: linear-gradient(135deg, rgba(13,148,136,0.15), rgba(6,182,212,0.1)); border: 1px solid var(--border-glass-glow);">
+        <div
+          style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem;">
+          <span class="badge badge-info"><i class="fa-solid fa-code-branch"></i> Version 2.5 Clinical Engine</span>
+          <span style="font-size:0.8rem; color:var(--text-muted);"><i class="fa-solid fa-shield-halved"></i>
+            HIPAA-Compliant Privacy Standards</span>
+        </div>
+        <h3 style="font-size:1.5rem; color:var(--text-main); margin-bottom:0.5rem;">Next-Generation Intelligent
+          Healthcare Suite</h3>
+        <p style="font-size:0.95rem; color:var(--text-muted); line-height:1.6; margin-bottom:1rem;">
+          SmartCare AI bridges the gap between patient symptoms and clinical clarity. By synthesizing multi-stage
+          disease probability modeling, automated biomarker parsing, and AI conversational triage, SmartCare AI delivers
+          instant, plain-English medical insights while maintaining strict user data privacy.
+        </p>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:0.5rem; font-size:0.88rem; color:var(--accent-emerald);">
+            <i class="fa-solid fa-circle-check"></i> 100% Local Execution
+          </div>
+          <div style="display:flex; align-items:center; gap:0.5rem; font-size:0.88rem; color:var(--accent-cyan);">
+            <i class="fa-solid fa-circle-check"></i> Multi-Lingual AI Assistant
+          </div>
+          <div style="display:flex; align-items:center; gap:0.5rem; font-size:0.88rem; color:var(--accent-amber);">
+            <i class="fa-solid fa-circle-check"></i> 24/7 Red-Flag Emergency Triage
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Features Grid -->
+      <h3 style="font-size:1.2rem; margin-bottom:1rem;"><i class="fa-solid fa-cubes"
+          style="color:var(--accent-cyan);"></i> Core Capabilities & Features</h3>
+      <div class="grid-2" style="gap:1rem; margin-bottom:1.5rem;">
+
+        <div class="glass-card">
+          <div
+            style="width:42px; height:42px; border-radius:var(--radius-md); background:rgba(13,148,136,0.2); color:var(--primary-light); display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:0.75rem;">
+            <i class="fa-solid fa-stethoscope"></i>
+          </div>
+          <h4 style="font-size:1.1rem; margin-bottom:0.4rem;">Adaptive Multi-Step Disease Predictor</h4>
+          <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.5;">
+            Evaluates primary symptoms against a clinical disease matrix, incorporating patient baseline factors
+            (smoking, hypertension, diabetes) and dynamic follow-up trees to generate confidence-ranked diagnostic
+            assessments.
+          </p>
+        </div>
+
+        <div class="glass-card">
+          <div
+            style="width:42px; height:42px; border-radius:var(--radius-md); background:rgba(6,182,212,0.2); color:var(--accent-cyan); display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:0.75rem;">
+            <i class="fa-solid fa-file-waveform"></i>
+          </div>
+          <h4 style="font-size:1.1rem; margin-bottom:0.4rem;">AI Medical Report Summarizer & OCR</h4>
+          <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.5;">
+            Parses raw text and PDF lab documents for key biomarkers (WBC, Hemoglobin, Glucose, Cholesterol, HbA1c,
+            Creatinine), highlighting out-of-range values and translating complex medical jargon into executive
+            summaries.
+          </p>
+        </div>
+
+        <div class="glass-card">
+          <div
+            style="width:42px; height:42px; border-radius:var(--radius-md); background:rgba(16,185,129,0.2); color:var(--accent-emerald); display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:0.75rem;">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <h4 style="font-size:1.1rem; margin-bottom:0.4rem;">Real-Time Red-Flag Emergency Triage</h4>
+          <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.5;">
+            Continuous safety monitoring engine that evaluates patient symptom severity and immediately triggers red
+            emergency alert screens when critical life-threatening indicators are detected.
+          </p>
+        </div>
+
+        <div class="glass-card">
+          <div
+            style="width:42px; height:42px; border-radius:var(--radius-md); background:rgba(245,158,11,0.2); color:var(--accent-amber); display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:0.75rem;">
+            <i class="fa-solid fa-pills"></i>
+          </div>
+          <h4 style="font-size:1.1rem; margin-bottom:0.4rem;">Medicine Guide & Daily Reminders</h4>
+          <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.5;">
+            Searchable medication encyclopedia providing dosage instructions, drug interaction warnings, common side
+            effects, and custom scheduled dosage reminders to maintain strict treatment adherence.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="glass-card" style="margin-bottom:1.5rem;">
+        <h3 style="font-size:1.2rem; margin-bottom:1rem;"><i class="fa-solid fa-circle-question"
+            style="color:var(--accent-amber);"></i> Frequently Asked Questions</h3>
+
+        <div class="faq-accordion">
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Is SmartCare AI a substitute for professional medical care?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              SmartCare AI is designed strictly as an educational and clinical decision-support tool. It does not
+              provide definitive medical diagnoses or prescribe medications. Always consult a qualified physician for
+              physical exams and medical treatments.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>How does SmartCare AI handle patient data and privacy?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              Your health data stays entirely on your local device. SmartCare AI utilizes browser LocalStorage to store
+              your profiles, report logs, and reminders. No personal health information is uploaded to external tracking
+              servers.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>What happens if I enter severe symptoms like chest pain?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              The built-in Emergency Triage Detector monitors symptom inputs. If red-flag indicators (such as severe
+              chest pain radiating to the arm, or thunderclap headaches) are detected, an emergency alert modal appears
+              advising immediate contact with 911 / 112 services.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Medical Disclaimer Card -->
+      <div
+        style="background: rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); border-radius:var(--radius-md); padding:1rem; font-size:0.85rem; color:var(--text-muted);">
+        <strong style="color:var(--accent-rose); display:block; margin-bottom:0.25rem;"><i
+            class="fa-solid fa-triangle-exclamation"></i> Important Medical Disclaimer:</strong>
+        Information provided by SmartCare AI is for informational purposes only and should not be used as medical advice
+        or for independent self-diagnosis. In case of a medical emergency, call 911 (US) / 112 (EU/UK) or visit your
+        nearest hospital immediately.
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       MODALS & OVERLAYS
+       ========================================================================== -->
+
+
+
+  <!-- Profile Modal -->
+  <div id="profile-modal" class="modal-overlay">
+    <div class="modal-content">
+      <h3 style="font-size: 1.2rem; margin-bottom: 1rem;"><i class="fa-solid fa-user-gear"></i> User Profile & Medical
+        History</h3>
+      <form id="profile-form">
+        <div class="grid-2" style="gap: 0.75rem; margin-bottom: 1rem;">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="prof-name">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="prof-email" disabled>
+          </div>
+          <div class="form-group">
+            <label>Age</label>
+            <input type="number" id="prof-age">
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <select id="prof-gender">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Height (cm)</label>
+            <input type="number" id="prof-height">
+          </div>
+          <div class="form-group">
+            <label>Weight (kg)</label>
+            <input type="number" id="prof-weight">
+          </div>
+          <div class="form-group">
+            <label>Blood Group</label>
+            <input type="text" id="prof-blood">
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+          <button type="button" class="btn-preset"
+            onclick="document.getElementById('profile-modal').classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn-primary" style="width: auto;">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Reminder Modal -->
+  <div id="add-reminder-modal" class="modal-overlay">
+    <div class="modal-content">
+      <h3 style="font-size: 1.2rem; margin-bottom: 1rem;"><i class="fa-solid fa-clock"></i> Schedule Medicine Reminder
+      </h3>
+      <form id="add-reminder-form">
+        <div class="form-group" style="margin-bottom: 0.75rem;">
+          <label>Medicine Name & Dosage</label>
+          <input type="text" id="rem-med-name" required placeholder="e.g. Lisinopril 10mg">
+        </div>
+        <div class="form-group" style="margin-bottom: 0.75rem;">
+          <label>Reminder Time</label>
+          <input type="text" id="rem-med-time" required placeholder="e.g. 08:00 AM">
+        </div>
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label>Frequency</label>
+          <select id="rem-med-freq">
+            <option value="Daily Morning">Daily Morning</option>
+            <option value="Daily Evening">Daily Evening</option>
+            <option value="Twice Daily">Twice Daily</option>
+          </select>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+          <button type="button" class="btn-preset"
+            onclick="document.getElementById('add-reminder-modal').classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn-primary" style="width: auto;">Save Reminder</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer
+    style="border-top: 1px solid var(--border-glass); padding: 2rem 0; text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 3rem;">
+    <div class="app-container" style="padding-bottom: 0;">
+      <p>© 2026 SmartCare AI Platform. Comprehensive Healthcare Intelligence.</p>
+    </div>
+  </footer>
+
+  <script src="js/bundle.js"></script>
+</body>
+
+</html>
