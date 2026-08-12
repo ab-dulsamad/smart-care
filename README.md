@@ -1,6 +1,5 @@
 # 🩺 SmartCare AI - Clinical Intelligence Suite
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
@@ -184,10 +183,6 @@ smart health/
 ```
 
 ---
-
-## ⚠️ Medical Disclaimer
-
-> **IMPORTANT:** SmartCare AI is created strictly for educational, informational, and clinical decision-support reference. It does **not** provide definitive clinical diagnoses, medical advice, or treatment prescriptions. Always consult a licensed healthcare professional or physician for official clinical evaluations. In the event of a medical emergency, immediately call **911 (US)** / **112 (EU/UK)** or go to your nearest emergency room.
 
 ---
 
